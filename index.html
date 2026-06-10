@@ -1,1 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XCargo | Logística Internacional y Transporte de Carga Corporativa B2B</title>
+    <meta name="description" content="Gestionamos transporte internacional aéreo y marítimo puerta a puerta. Seguimiento en tiempo real, atención 24/7 y tiempos de entrega garantizados para empresas.">
+    
+    <!-- Fuentes de Alta Gama Corporativa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos de Ingeniería e Industria -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Biblioteca de Animaciones de Desplazamiento -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
+    <style>
+        :root {
+            --navy-primary: #0F1E36;    /* Azul Corporativo Profundo */
+            --navy-light: #1E2D4A;      /* Variante para bloques */
+            --orange-action: #F26522;   /* Naranja Logístico de Seguridad (CTA) */
+            --orange-hover: #D44D0E;
+            --blue-accent: #2A7DE1;     /* Azul Tecnológico (Rastreo/Datos) */
+            --slate-text: #4A5568;      /* Texto de Lectura */
+            --slate-light: #F8FAFC;     /* Fondos Claros Alternos */
+            --white: #FFFFFF;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-md: 0 20px 25px -5px rgba(15, 30, 54, 0.08);
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Reset Institucional */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--navy-primary);
+            background-color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .corporate-logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* Componentes de Conversión: Botones B2B */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 36px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border-radius: 6px;
+            border: none;
+        }
+
+        .btn-orange {
+            background-color: var(--orange-action);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(242, 101, 34, 0.3);
+        }
+
+        .btn-orange:hover {
+            background-color: var(--orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(242, 101, 34, 0.4);
+        }
+
+        .btn-navy {
+            background-color: var(--navy-primary);
+            color: var(--white);
+            border: 1px solid var(--navy-primary);
+        }
+
+        .btn-navy:hover {
+            background-color: transparent;
+            color: var(--navy-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-white-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-white-outline:hover {
+            background-color: var(--white);
+            color: var(--navy-primary);
+            border-color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* HEADER & NAVIGATION (Sticky) */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 24px 0;
+            background-color: transparent;
+        }
+
+        header.sticky-active {
+            background-color: rgba(15, 30, 54, 0.98);
+            padding: 14px 0;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .corporate-logo {
+            color: var(--white);
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .corporate-logo span {
+            color: var(--orange-action);
+        }
+
+        header:not(.sticky-active) .nav-link {
+            color: var(--white);
+        }
+
+        header.sticky-active .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--orange-action) !important;
+        }
+
+        .mobile-hamburger {
+            color: var(--white);
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* HERO SECTION CON FORMULARIO INTEGRADO */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(rgba(10, 22, 41, 0.85), rgba(15, 30, 54, 0.95)), url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 140px 30px 80px;
+            color: var(--white);
+        }
+
+        .hero-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 680px;
+        }
+
+        .hero-bullets-quick {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 45px;
+        }
+
+        .bullet-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .bullet-item i {
+            color: var(--orange-action);
+            font-size: 1.1rem;
+        }
+
+        /* Formulario de Cotización Primario (UX de Conversión Directa) */
+        .lead-form-container {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            color: var(--navy-primary);
+        }
+
+        .lead-form-container h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .lead-form-container p {
+            font-size: 0.85rem;
+            color: var(--slate-text);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+            color: var(--navy-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--navy-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            border-color: var(--blue-accent);
+            box-shadow: 0 0 0 3px rgba(42, 125, 225, 0.15);
+        }
+
+        .form-row-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .lead-form-container .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* SECCIÓN ANTES / PROBLEMA */
+        .section-problem {
+            padding: 100px 30px;
+            background-color: var(--white);
+        }
+
+        .container-narrow {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-header-centered {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header-centered h2 {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            color: var(--navy-primary);
+            margin-bottom: 20px;
+        }
+
+        .problem-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .problem-card {
+            background-color: #FFF5F5;
+            border-left: 4px solid #E53E3E;
+            padding: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .problem-card h4 {
+            font-size: 1.1rem;
+            color: #9B2C2C;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-card p {
+            color: #742A2A;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .impact-statement {
+            text-align: center;
+            background-color: var(--navy-primary);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .impact-statement span {
+            color: var(--orange-action);
+            font-weight: 700;
+        }
+
+        /* SECCIÓN DESPUÉS / TRANSFORMACIÓN */
+        .section-transformation {
+            padding: 100px 30px;
+            background-color: var(--slate-light);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .transformation-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .transformation-text h2 {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .transformation-text p {
+            color: var(--slate-text);
+            margin-bottom: 35px;
+            font-size: 1.05rem;
+        }
+
+        .solution-bullets {
+            margin-bottom: 40px;
+        }
+
+        .solution-bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .solution-bullet-item i {
+            color: var(--blue-accent);
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .solution-bullet-item div h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .solution-bullet-item div p {
+            font-size: 0.95rem;
+            color: var(--slate-text);
+            margin: 0;
+        }
+
+        .transformation-banner {
+            border-left: 4px solid var(--orange-action);
+            padding: 20px 30px;
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .transformation-image img {
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* SECCIÓN BENEFICIOS (POR QUÉ ELEGIRNOS) */
+        .section-benefits {
+            padding: 100px 30px;
+            background-color: var(--white);
+        }
+
+        .benefits-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card-b2b {
+            padding: 40px 30px;
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .benefit-card-b2b:hover {
+            transform: translateY(-5px);
+            border-color: var(--blue-accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .benefit-card-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(42, 125, 225, 0.08);
+            color: var(--blue-accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+
+        .benefit-card-b2b h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .benefit-card-b2b p {
+            color: var(--slate-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* SECCIÓN PRUEBA SOCIAL Y CONFIANZA */
+        .section-trust {
+            padding: 100px 30px;
+            background-color: var(--navy-primary);
+            color: var(--white);
+        }
+
+        .trust-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+            margin-bottom: 80px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 60px;
+        }
+
+        .metric-box data {
+            font-size: 3.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: var(--orange-action);
+            display: block;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .metric-box p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .corporate-logos-title {
+            text-align: center;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+            margin-bottom: 40px;
+        }
+
+        .logos-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 80px;
+            opacity: 0.6;
+        }
+
+        /* Logos Dummy Simbólicos y Elegantes */
+        .logo-placeholder {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .certifications-row {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cert-item i {
+            color: var(--blue-accent);
+            font-size: 1.3rem;
+        }
+
+        /* BLOQUE TESTIMONIAL DIRECTIVO */
+        .testimonial-block {
+            max-width: 900px;
+            margin: 80px auto 0;
+            background-color: var(--white);
+            color: var(--navy-primary);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .testimonial-block::before {
+            content: "\201C";
+            position: absolute;
+            top: 20px; left: 40px;
+            font-size: 6rem;
+            font-family: serif;
+            color: rgba(0,0,0,0.05);
+            line-height: 1;
+        }
+
+        .testimonial-block p {
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .testimonial-author span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--slate-text);
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            margin-top: 4px;
+        }
+
+        /* SECCIÓN LLAMADO A LA ACCIÓN FINAL (CTA) */
+        .section-cta-final {
+            padding: 120px 30px;
+            background: linear-gradient(rgba(15, 30, 54, 0.9), rgba(10, 22, 41, 0.95)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-final-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .section-cta-final h2 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .section-cta-final p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 45px;
+            font-weight: 300;
+        }
+
+        .cta-final-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .cta-reinforcement-text {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-reinforcement-text span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-reinforcement-text i {
+            color: var(--orange-action);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0B1320;
+            color: var(--white);
+            padding: 80px 30px 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto 60px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand h3 span {
+            color: var(--orange-action);
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            opacity: 0.6;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-socials a {
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .footer-socials a:hover {
+            background-color: var(--orange-action);
+            border-color: var(--orange-action);
+            transform: translateY(-2px);
+        }
+
+        .footer-links-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links-col p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-links-col i {
+            color: var(--orange-action);
+        }
+
+        .footer-legal-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-legal-menu a {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-legal-menu a:hover {
+            opacity: 1;
+            color: var(--orange-action);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            opacity: 0.5;
+        }
+
+        /* RESPONSIVIDAD (UX MÓVIL Y TABLETS) */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+            .hero-text { text-align: center; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .hero-bullets-quick { justify-content: center; max-width: 550px; margin: 0 auto 40px; }
+            .lead-form-container { max-width: 550px; margin: 0 auto; }
+            .transformation-grid { grid-template-columns: 1fr; }
+            .transformation-image { order: -1; }
+            .metrics-row { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            header { background-color: var(--navy-primary); padding: 15px 0; }
+            .mobile-hamburger { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 72px; left: -100%; width: 100%;
+                height: calc(100vh - 72px);
+                background-color: var(--navy-primary);
+                flex-direction: column;
+                padding: 40px 20px;
+                transition: var(--transition-smooth);
+                gap: 25px;
+            }
+            .nav-menu.active { left: 0; }
+            .section-header-centered h2, .transformation-text h2, .section-cta-final h2 { font-size: 1.8rem; }
+            .cta-final-buttons { flex-direction: column; gap: 15px; }
+            .cta-reinforcement-text { flex-direction: column; gap: 12px; align-items: center; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTROL DE NAVEGACIÓN CORPORATIVA -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="corporate-logo">
+                X<span>Cargo</span>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#desafios" class="nav-link">Desafíos</a>
+                <a href="#solucion" class="nav-link">Solución</a>
+                <a href="#beneficios" class="nav-link">Ventajas Corporativas</a>
+                <a href="#metricas" class="nav-link">Resultados</a>
+                <a href="#cotizar" class="btn btn-orange" style="padding: 10px 22px; font-size: 0.85rem;">Cotizar Ahora</a>
+            </nav>
+            <div class="mobile-hamburger" id="mobile-hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION CON FORMULARIO CAPTACIÓN DIRECTA -->
+    <section class="hero-section" id="inicio">
+        <div class="hero-grid">
+            <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
+                <h1>La logística internacional que cumple los plazos que tu negocio necesita.</h1>
+                <p>Gestionamos transporte internacional aéreo y marítimo con seguimiento en tiempo real, atención especializada 24/7 y tiempos de entrega garantizados para empresas que no pueden permitirse interrupciones.</p>
+                
+                <div class="hero-bullets-quick">
+                    <div class="bullet-item"><i class="fas fa-check-square"></i> Entregas internacionales garantizadas</div>
+                    <div class="bullet-item"><i class="fas fa-shield-halved"></i> Rastreo en tiempo real</div>
+                    <div class="bullet-item"><i class="fas fa-headset"></i> Atención personalizada 24/7</div>
+                    <div class="bullet-item"><i class="fas fa-globe"></i> Cobertura global</div>
+                </div>
+                
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: inherit;">
+                    <a href="#cotizar" class="btn btn-orange">Solicitar Cotización</a>
+                    <a href="https://wa.me/59170000000?text=Hola,%20necesito%20hablar%20con%20un%20Asesor%20Log%C3%ADstico%20de%20XCargo." target="_blank" class="btn btn-white-outline">
+                        <i class="fab fa-whatsapp"></i> Hablar con un Asesor
+                    </a>
+                </div>
+            </div>
+
+            <!-- Formulario UI Captación Directa -->
+            <div class="lead-form-container" id="cotizar" data-aos="fade-left" data-aos-duration="1000">
+                <h3>Solicitar Cotización</h3>
+                <p>Respuesta técnica y comercial en menos de 2 horas hábiles.</p>
+                <form id="quoteForm">
+                    <div class="form-group">
+                        <label for="company">Empresa / Institución</label>
+                        <input type="text" id="company" class="form-control" placeholder="Ej. Importadora Mayorista S.A." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Nombre de Contacto</label>
+                        <input type="text" id="contact" class="form-control" placeholder="Ej. Ing. Carlos Mendoza" required>
+                    </div>
+                    <div class="form-row-grid">
+                        <div class="form-group">
+                            <label for="origin">Origen de Carga</label>
+                            <input type="text" id="origin" class="form-control" placeholder="Ej. Shanghái, China" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="destiny">Destino Final</label>
+                            <input type="text" id="destiny" class="form-control" placeholder="Ej. aduana nacional" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Modalidad Requerida</label>
+                        <select id="type" class="form-control" required>
+                            <option value="maritimo">Carga Marítima (FCL / LCL)</option>
+                            <option value="aereo">Carga Aérea Internacional</option>
+                            <option value="puerta-puerta">Servicio Integral Puerta a Puerta</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-orange">Enviar Solicitud Alta Prioridad</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PROBLEMA / ANTES -->
+    <section class="section-problem" id="desafios">
+        <div class="container-narrow">
+            <div class="section-header-centered" data-aos="fade-up">
+                <h2>¿Cuánto le cuesta a su empresa un retraso en la cadena de suministro?</h2>
+                <div style="width: 50px; height: 3px; background-color: #E53E3E; margin: 0 auto;"></div>
+            </div>
+            
+            <div class="problem-list">
+                <div class="problem-card" data-aos="fade-up" data-aos-delay="100">
+                    <h4><i class="fas fa-circle-exclamation"></i> Ruptura de Stock</h4>
+                    <p>Mercancías que llegan fuera de plazo comprometiendo la distribución comercial.</p>
+                </div>
+                <div class="problem-card" data-aos="fade-up" data-aos-delay="200">
+                    <h4><i class="fas fa-eye-slash"></i> Cero Visibilidad</h4>
+                    <p>Falta absoluta de información real sobre el estado y coordenadas de sus envíos internacionales.</p>
+                </div>
+                <div class="problem-card" data-aos="fade-up" data-aos-delay="300">
+                    <h4><i class="fas fa-money-bill-trend-up"></i> Costos Ocultos</h4>
+                    <p>Gastos imprevistos en aduanas y demoras aeroportuarias que destruyen el margen de utilidad.</p>
+                </div>
+                <div class="problem-card" data-aos="fade-up" data-aos-delay="400">
+                    <h4><i class="fas fa-user-xmark"></i> Abandono del Proveedor</h4>
+                    <p>Agencias de logística tradicionales que desaparecen o no dan soporte cuando surge una contingencia en origen.</p>
+                </div>
+            </div>
+            
+            <div class="impact-statement" data-aos="zoom-in">
+                "Si no tiene visibilidad sobre su carga, <span>tampoco tiene control sobre su operación corporativa.</span>"
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN TRANSFORMACIÓN / DESPUÉS -->
+    <section class="section-transformation" id="solucion">
+        <div class="transformation-grid">
+            <div class="transformation-text" data-aos="fade-right">
+                <h2>Imagine una logística internacional que simplemente funciona.</h2>
+                <p>Con XCargo, cada envío está respaldado por procesos estandarizados, infraestructura tecnológica avanzada y especialistas de comercio exterior que mantienen su operación funcionando sin interrupciones.</p>
+                
+                <div class="solution-bullets">
+                    <div class="solution-bullet-item">
+                        <i class="fas fa-circle-check"></i>
+                        <div>
+                            <h4>Trazabilidad Absoluta</h4>
+                            <p>Su equipo gerencial y de compras sabe con precisión métrica dónde se encuentra la mercancía.</p>
+                        </div>
+                    </div>
+                    <div class="solution-bullet-item">
+                        <i class="fas fa-circle-check"></i>
+                        <div>
+                            <h4>Cumplimiento de Promesas</h4>
+                            <p>Sus clientes y canales de distribución reciben los pedidos en los plazos validados.</p>
+                        </div>
+                    </div>
+                    <div class="solution-bullet-item">
+                        <i class="fas fa-circle-check"></i>
+                        <div>
+                            <h4>Continuidad de Negocio</h4>
+                            <p>Sus proyectos e inversiones de capital avanzan con precisión según lo planificado en su plan anual.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="transformation-banner">
+                    Más control. Menos riesgos. Más tranquilidad para su empresa.
+                </div>
+            </div>
+            <div class="transformation-image" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=800&q=80" alt="Operaciones Logísticas de XCargo">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN BENEFICIOS (PUENTE) -->
+    <section class="section-benefits" id="beneficios">
+        <div class="section-header-centered" data-aos="fade-up">
+            <h2>¿Por qué las empresas eligen XCargo?</h2>
+            <p>Soporte de ingeniería logística diseñado para el sector corporativo</p>
+        </div>
+        
+        <div class="benefits-grid">
+            <!-- Beneficio 1 -->
+            <div class="benefit-card-b2b" data-aos="fade-up" data-aos-delay="100">
+                <div class="benefit-card-icon"><i class="fas fa-business-time"></i></div>
+                <h3>Entrega Garantizada</h3>
+                <p>Planificamos minuciosamente cada milla operativa para cumplir plazos críticos y blindar la cadena contra retrasos.</p>
+            </div>
+            <!-- Beneficio 2 -->
+            <div class="benefit-card-b2b" data-aos="fade-up" data-aos-delay="200">
+                <div class="benefit-card-icon"><i class="fas fa-satellite-dish"></i></div>
+                <h3>Rastreo en Tiempo Real</h3>
+                <p>Sistemas integrados que reportan la ubicación exacta y estados aduaneros en cada fase operativa.</p>
+            </div>
+            <!-- Beneficio 3 -->
+            <div class="benefit-card-b2b" data-aos="fade-up" data-aos-delay="300">
+                <div class="benefit-card-icon"><i class="fas fa-headset"></i></div>
+                <h3>Atención 24/7</h3>
+                <p>Mesa de control técnica asignada exclusivamente para dar respuestas en tiempo real y mitigar incidencias en tránsito.</p>
+            </div>
+            <!-- Beneficio 4 -->
+            <div class="benefit-card-b2b" data-aos="fade-up" data-aos-delay="400">
+                <div class="benefit-card-icon"><i class="fas fa-chart-pie"></i></div>
+                <h3>Optimización de Costos</h3>
+                <p>Análisis de ingeniería de rutas y consolidación de carga aérea/marítima para maximizar la rentabilidad por m³.</p>
+            </div>
+            <!-- Beneficio 5 -->
+            <div class="benefit-card-b2b" data-aos="fade-up" data-aos-delay="500">
+                <div class="benefit-card-icon"><i class="fas fa-ship"></i></div>
+                <h3>Cobertura Integral</h3>
+                <p>Infraestructura y convenios globales para gestionar despachos directos desde los nodos industriales más importantes del mundo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PRUEBA SOCIAL, MÉTRICAS Y RESPALDO -->
+    <section class="section-trust" id="metricas">
+        <div class="trust-container">
+            <div class="section-header-centered" data-aos="fade-up">
+                <h2 style="color: var(--white);">La confianza se construye con resultados</h2>
+                <p style="color: rgba(255,255,255,0.6);">Indicadores clave de rendimiento operacional B2B</p>
+            </div>
+            
+            <!-- Métricas Auditadas -->
+            <div class="metrics-row">
+                <div class="metric-box" data-aos="zoom-in" data-aos-delay="100">
+                    <data value="99">99%</data>
+                    <p>Entregas en Plazo Acordado</p>
+                </div>
+                <div class="metric-box" data-aos="zoom-in" data-aos-delay="200">
+                    <data value="10000">+10K</data>
+                    <p>Envíos Internacionales</p>
+                </div>
+                <div class="metric-box" data-aos="zoom-in" data-aos-delay="300">
+                    <data value="50">+50</data>
+                    <p>Países Conectados en Red</p>
+                </div>
+                <div class="metric-box" data-aos="zoom-in" data-aos-delay="400">
+                    <data value="247">24/7</data>
+                    <p>Disponibilidad Operativa</p>
+                </div>
+            </div>
+
+            <!-- Logos de Sectores Atendidos -->
+            <p class="corporate-logos-title">Operamos bajo los estándares de sectores de alta exigencia</p>
+            <div class="logos-flex">
+                <div class="logo-placeholder"><i class="fas fa-industry"></i> Distribuidores Mayoristas</div>
+                <div class="logo-placeholder"><i class="fas fa-boxes-packing"></i> Grandes Importadores</div>
+                <div class="logo-placeholder"><i class="fas fa-building-shield"></i> Entidades Gubernamentales</div>
+                <div class="logo-placeholder"><i class="fas fa-dolly"></i> Operadores de Comercio Exterior</div>
+            </div>
+
+            <!-- Certificaciones Sectoriales -->
+            <div class="certifications-row" data-aos="fade-up">
+                <div class="cert-item"><i class="fas fa-certificate"></i> Certificación ISO 9001 Calidad</div>
+                <div class="cert-item"><i class="fas fa-passport"></i> Licencia IATA Autorizada</div>
+                <div class="cert-item"><i class="fas fa-shield"></i> Estándares Globales BASC / OEA</div>
+                <div class="cert-item"><i class="fas fa-handshake"></i> Afiliación Sectorial Internacional</div>
+            </div>
+
+            <!-- Bloque Testimonial Corporativo -->
+            <div class="testimonial-block" data-aos="fade-up">
+                <p>"XCargo nos permitió reducir drásticamente los retrasos en aduanas y tener visibilidad total de nuestras importaciones consolidadas de Asia. Hoy contamos con una cadena de suministro robusta y predecible."</p>
+                <div class="testimonial-author">
+                    Director de Operaciones Globales
+                    <span>Consorcio de Distribución Mayorista Continental</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN LLAMADO A LA ACCIÓN FINAL (CTA) -->
+    <section class="section-cta-final">
+        <div class="cta-final-content" data-aos="zoom-in">
+            <h2>¿Necesita una logística más confiable para su operación?</h2>
+            <p>Descubra cómo podemos ayudarle a reducir riesgos logísticos, optimizar costos operativos y garantizar entregas internacionales de alta puntualidad.</p>
+            
+            <div class="cta-final-buttons">
+                <a href="#cotizar" class="btn btn-orange">Solicitar Cotización Gratuita</a>
+                <a href="https://wa.me/59170000000?text=Hola,%20solicito%20agendar%20una%20Asesor%C3%ADa%20Log%C3%ADstica%20corporativa%20con%20XCargo." target="_blank" class="btn btn-white-outline">
+                    <i class="far fa-calendar-check"></i> Agendar Asesoría Logística
+                </a>
+            </div>
+            
+            <div class="cta-reinforcement-text">
+                <span><i class="fas fa-bolt"></i> Respuesta rápida en horas laborales</span>
+                <span><i class="fas fa-handshake"></i> Evaluación técnica sin compromiso</span>
+                <span><i class="fas fa-briefcase"></i> Atención especializada para corporaciones</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CORPORATIVO -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>X<span>Cargo</span></h3>
+                <p>Especialistas en ingeniería del transporte internacional. Proveemos predictibilidad y blindaje operativo a cadenas de suministro globales de alta complejidad.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="LinkedIn corporativo"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Facebook institucional"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Canal corporativo"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Contacto Comercial</h4>
+                <p><i class="fas fa-phone-volume"></i> Central B2B: +591 2 2000000</p>
+                <p><i class="fas fa-envelope-open-text"></i> cotizaciones@xcargo.corp</p>
+                <p><i class="fas fa-map-location-dot"></i> Centro Empresarial Equipetrol, Torre 2</p>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Gobierno y Legal</h4>
+                <div class="footer-legal-menu">
+                    <a href="#">Política de Privacidad de Datos</a>
+                    <a href="#">Términos de Servicio Internacional</a>
+                    <a href="#">Manual de Cumplimiento Normativo (Compliance)</a>
+                    <a href="#">Soporte de Rastreo de Carga</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 XCargo. Todos los derechos reservados. Infraestructura logística integrada de alta eficiencia.</p>
+            <p>XCargo — Movemos su carga. Impulsamos su negocio.</p>
+        </div>
+    </footer>
+
+    <!-- Lógica de Control JavaScript y Animaciones -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar Framework de Animación AOS
+        AOS.init({
+            duration: 750,
+            once: true,
+            disable: 'mobile' // Evita caídas de frames en dispositivos móviles de gama baja
+        });
+
+        // Controlador de Header Sticky Dinámico
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 40) {
+                header.classList.add('sticky-active');
+            } else {
+                header.classList.remove('sticky-active');
+            }
+        });
+
+        // Menú Responsivo Móvil (Hamburger)
+        const hamburger = document.getElementById('mobile-hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            const icon = hamburger.querySelector('i');
+            if(navMenu.classList.contains('active')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+
+        // Cierre automático de menú móvil para mejorar UX de navegación interna
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+
+        // Enrutador de Formulario a WhatsApp Corporativo (UX de Conversión Guiada)
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const empresa = document.getElementById('company').value;
+            const contacto = document.getElementById('contact').value;
+            const origen = document.getElementById('origin').value;
+            const destino = document.getElementById('destiny').value;
+            const modalidad = document.getElementById('type').options[document.getElementById('type').selectedIndex].text;
+            
+            // Construcción de la cadena de texto URL para atención automatizada
+            const baseText = `Hola XCargo, solicito una cotización corporativa con prioridad alta:%0A%0A` +
+                             `• *Empresa:* ${encodeURIComponent(empresa)}%0A` +
+                             `• *Contacto:* ${encodeURIComponent(contacto)}%0A` +
+                             `• *Origen:* ${encodeURIComponent(origen)}%0A` +
+                             `• *Destino Final:* ${encodeURIComponent(destino)}%0A` +
+                             `• *Modalidad:* ${encodeURIComponent(modalidad)}`;
+            
+            const targetPhone = "59170000000"; 
+            window.open(`https://wa.me/${targetPhone}?text=${baseText}`, '_blank');
+        });
+    </script>
+</body>
+</html>
